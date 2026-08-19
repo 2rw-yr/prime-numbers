@@ -1,0 +1,155 @@
+# index.html
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prime Numbers 1 to 100</title>
+
+    <style>
+        body {
+            margin: 0;
+            background: #f2f2f2;
+            font-family: Arial, sans-serif;
+        }
+
+        .page {
+            width: 794px;
+            min-height: 1123px;
+            margin: 20px auto;
+            padding: 45px;
+            box-sizing: border-box;
+            background: white;
+            border: 5px solid black;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 22px;
+            margin-bottom: 25px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            border: 2px solid black;
+            margin-bottom: 30px;
+        }
+
+        .number {
+            padding: 10px 5px;
+            border: 1px solid #999;
+            font-size: 18px;
+        }
+
+        .prime {
+            background: #90ee90;
+            font-weight: bold;
+            border: 2px solid black;
+        }
+
+        .crossed {
+            color: #888;
+            text-decoration: line-through;
+        }
+
+        .steps {
+            text-align: left;
+            border: 3px solid black;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .steps h2 {
+            text-align: center;
+        }
+
+        .steps li {
+            margin: 10px 0;
+            font-size: 17px;
+        }
+
+        .note {
+            margin-top: 25px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .page {
+                margin: 0;
+                border: 5px solid black;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <h1>PRIME NUMBERS FROM 1 TO 100</h1>
+
+    <h2>Using the Sieve of Eratosthenes</h2>
+
+    <div class="grid" id="numberGrid"></div>
+
+    <div class="steps">
+        <h2>Steps of the Sieve of Eratosthenes</h2>
+
+        <ol>
+            <li>Write all numbers from 1 to 100.</li>
+            <li>Cross out 1 because it is neither prime nor composite.</li>
+            <li>Circle 2 and cross out all multiples of 2.</li>
+            <li>Circle 3 and cross out all multiples of 3.</li>
+            <li>Circle 5 and cross out all multiples of 5.</li>
+            <li>Circle 7 and cross out all multiples of 7.</li>
+            <li>The numbers left uncrossed are the prime numbers.</li>
+        </ol>
+    </div>
+
+    <div class="note">
+        Prime numbers have exactly two factors: 1 and the number itself.
+    </div>
+
+</div>
+
+<script>
+    const grid = document.getElementById("numberGrid");
+
+    const primes = [
+        2, 3, 5, 7, 11, 13, 17, 19, 23, 29,
+        31, 37, 41, 43, 47, 53, 59, 61, 67, 71,
+        73, 79, 83, 89, 97
+    ];
+
+    for (let i = 1; i <= 100; i++) {
+
+        const number = document.createElement("div");
+        number.classList.add("number");
+        number.textContent = i;
+
+        if (primes.includes(i)) {
+            number.classList.add("prime");
+        } else {
+            number.classList.add("crossed");
+        }
+
+        grid.appendChild(number);
+    }
+</script>
+
+</body>
+</html>
+```
